@@ -8,17 +8,11 @@ body {
     min-height: 100vh;
     line-height: 1.5;
 }
-
 img {
     max-width: 100%;
     height: auto;
     display: block;
 }
-
 nav ul {
     list-style: none;
-}
-
-button, input, textarea, select {
-    font: inherit;
 }

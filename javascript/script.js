@@ -6,7 +6,13 @@ const themeButton = document.querySelector("#theme_toggle");
     30 minutes to do
     Time now: .5 hours + html hours  = 2.5 hours
 */
-
 themeButton.addEventListener("click", function(){
     document.body.classList.toggle("dark_mode")
 });
+
+
+const mouseSound = new Audio("audio/mouse_click.mp3");
+ document.addEventListener("click", function(){
+        mouseSound.currentTime = 0;
+        mouseSound.play();
+ });
