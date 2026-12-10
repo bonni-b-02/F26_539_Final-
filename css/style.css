@@ -42,7 +42,7 @@ hours: 0.5 on the css, =+ 2 for html,
     --header_font: "Mochiy Pop One", sans-serif;
     --font: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
 }
-body.dark_mode {
+.dark_mode {
     --background_color: #252033;
     --card_color: #393047;
     --primary_color: #C4B0E8;
@@ -476,7 +476,7 @@ Time spent: 4 hours: 14 / 18-25 hours spent  */
 }
 
 .garden_entry section h2::after {
-    content: " ☆";
+
 }
 
 .home_page .entry_header,
