@@ -410,13 +410,17 @@ Time spent: 4 hours: 14 / 18-25 hours spent  */
     font-size: 0.875rem;
 }
 .entry_header::after {
-    content: "✿";
     display: block;
     margin-top: 0.5rem;
     font-size: 2rem;
     line-height: 1;
     text-align: right;
 }
+
+.book_page .entry_header::after{
+    background-image: url(../images/reading_img-539.png);
+}
+
 .entry_meta {
     font-size: 0.875rem;
 }
