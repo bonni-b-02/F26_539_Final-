@@ -1,4 +1,845 @@
-:root {
---primary_color: #b9a9e6a6; 
+/*comment now that I'm basically done:
+There should be around 10 to 17 comments over the javascript and 
+css file, that's me mentally writing out what I do after each coding sprint
+to be able to keep track of the time spent on everything I did  (sometimes I did my logs,
+sometimes I didn't, so some hours may not seem as though they add up)
+TIME SPENT:
+HTML: 2 hours
+Javascript: _ hours
+CSS: ~20 hours
+Total  2x.5 hours (right on the cusp!)*/
 
+@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap');
+/* HTML Setup: 2 hours
+setting up my root aspects, as well as dark mode colors
+ill be using a lot through my code
+Time tracker: only about 10 minutes to write, but adds to 30 when I t
+think about the rationale behind my font and spacing decision process. 
+hours: 0.5 on the css, =+ 2 for html, 
+2.5 out of the 18 minimum */
+:root {
+    --primary_color: #BFDF3F;
+    --secondary_color: #79C6DF;
+    --accent_pink: #EFBABD;
+    --accent_yellow: #FDF882;
+    --accent_orange: #F3B551;
+    --background_color: #FFFDF5;
+    --text_color: #373737;
+    --border_color: #373737;
+    --card_color: #FFFDF5;
+    --accent_text: #373737;
+    --sidebar_color: #EFBABD;
+    --sticker_border: #FFFFFF;
+    --paper_line: #79C6DF30;
+    --dot_color: #FDF882;
+    --default_sizing: 1rem;
+    --default_padding: 2rem;
+    --small_spacing: 0.5rem;
+    --medium_spacing: 1rem;
+    --large_spacing: 2rem;
+    --border_radius: 1.5rem;
+    --card_shadow: 0 4px 0 #37373715;
+    --header_font: "Mochiy Pop One", sans-serif;
+    --font: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+}
+body.dark_mode {
+    --background_color: #252033;
+    --card_color: #393047;
+    --primary_color: #C4B0E8;
+    --secondary_color: #A7C9E5;
+    --accent_pink: #E8B6C8;
+    --accent_yellow: #EDE4AD;
+    --accent_orange: #DAB398;
+    --text_color: #F6EFFA;
+    --accent_text: #202020;
+    --border_color: #C4B0E8;
+    --sidebar_color: #393047;
+    --sticker_border: #C4B0E8;
+    --paper_line: #C4B0E820;
+    --dot_color: #C4B0E850;
+    --card_shadow: 0 4px 0 #00000030;
+    color-scheme: dark;
+}
+
+/* Basic typography, spacing, and all that 
+nice stuff to kick start my project
+Time Log: 35 minutes, 3 hours of out 18 min and 25 max
+*/
+
+body {
+    margin: 0;
+    background-color: var(--background_color);
+    color: var(--text_color);
+    font-family: var(--font);
+    font-size: var(--default_sizing);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: var(--header_font);
+    font-weight: 400;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+    margin-bottom: 0.75rem;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    overflow-wrap: break-word;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+a {
+    color: var(--text_color);
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button, input {
+    font: inherit;
+}
+
+button, summary {
+    cursor: pointer;
+}
+
+::selection {
+    background-color: var(--accent_pink);
+    color: var(--accent_text);
+}
+
+
+/*Coding for Accessibility, mainly
+putting my focus on hiding skip to main
+and its focus contents, I've done this a decent
+amount of times, so it didn't take very long
+Time Log: 20 minutes , 3.25 / 18-25 time requirement
+*/
+.skip_main {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+}
+.skip_main:focus {
+    top: 1rem;
+    z-index: 100;
+    padding: 1rem;
+    background-color: var(--card_color);
+    color: var(--text_color);
+    border: 2px solid var(--border_color);
+    border-radius: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/*Getting into the aesthetics, this took a decent amount of time. 
+Polka dots was something pretty important to me to be able to implement,
+and I've never done it before, so it did take a decent amount of time and
+internet searching. as well as elements that are always fun, like grid display. 
+I learned something new this session though, which was fun, I didn't know about the 
+"content" css element until doing some searching on the internet, I'll def be using 
+this more often!
+Time log: 2.4 hours, 6 / 18-25 */
+
+.bonnie_stuff, .explorer_trinket {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bonnie_stuff img, .explorer_trinket img {
+  width: 50px;
+  height: 50px;
+}
+
+.garden_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+main {
+    min-width: 0;
+    padding: 1.5rem;
+    background-color: var(--background_color);
+    background-image: radial-gradient(
+        var(--paper_line) 3px,
+        transparent 3px
+    );
+    background-size: 1.5rem 1.5rem;
+}
+
+.garden_entry
+{
+    max-width: 65rem;
+    margin: 0 auto;
+}
+
+.nav_bar {
+    padding: 1.25rem;
+    background-color: var(--sidebar_color);
+    color: var(--text_color);
+    background-image: radial-gradient(
+        circle,
+        var(--dot_color) 20%,
+        transparent 22%
+    );
+    background-size: 1.25rem 1.25rem;
+    border-bottom: 5px solid var(--sticker_border);
+}
+
+.nav_bar h1 {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--primary_color);
+    color: var(--accent_text);
+    border: 5px solid var(--sticker_border);
+    border-radius: 2rem;
+    text-align: center;
+    font-size: 1.75rem;
+    box-shadow: var(--card_shadow);
+}
+
+.nav_bar h2 a {
+    color: var(--accent_text);
+    text-decoration: none;
+}
+
+.nav_bar h2::after {
+    content: "✿ ☆ ✿";
+    display: block;
+    font-size: 1rem;
+    margin-top: 0.25rem;
+}
+
+
+.nav_bar label {
+    display: block;
+    width: fit-content;
+    padding: 0.2rem 0.75rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--card_color);
+    color: var(--text_color);
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+/* More aesethics as things are starting to look and come together 
+, doing the css work mainly for my dark mode and light mode button here,
+also did the nitty gritty of my nav bar stuff in this work session as well
+4 hours: 10 hours / 18 -25 */
+
+#garden_search {
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem 1rem;
+    background-color: var(--card_color);
+    color: var(--text_color);
+    border: 2px solid var(--border_color);
+    border-radius: 2rem;
+}
+
+#garden_search::placeholder {
+    color: var(--text_color);
+    opacity: 0.8;
+}
+
+#theme_toggle {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+    background-color: var(--secondary_color);
+    color: var(--accent_text);
+    border: 3px solid var(--sticker_border);
+    border-radius: 2rem;
+    font-weight: bold;
+    box-shadow: var(--card_shadow);
+    transition: background-color 0.2s;
+}
+#theme_toggle:hover {
+    background-color: var(--accent_yellow);
+}
+#theme_toggle:active {
+    box-shadow: none;
+}
+
+
+.nav_bar nav {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--card_color);
+    border: 4px solid var(--sticker_border);
+    border-radius: 1.75rem;
+    box-shadow: var(--card_shadow);
+}
+
+.nav_bar summary {
+    padding: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--text_color);
+}
+
+.nav_bar ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.nav_bar li {
+    margin: 0;
+}
+
+.nav_bar li a {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    color: var(--accent_text);
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    overflow-wrap: break-word;
+    transition: transform 0.2s;
+}
+
+.nav_bar li:last-child {
+    grid-column: 1 / -1;
+}
+
+
+.nav_bar li:nth-child(1) a {
+    background-color: var(--primary_color);
+}
+
+.nav_bar li:nth-child(2) a {
+    background-color: var(--secondary_color);
+}
+
+.nav_bar li:nth-child(3) a {
+    background-color: var(--accent_pink);
+}
+
+.nav_bar li:nth-child(4) a {
+    background-color: var(--accent_yellow);
+}
+
+.nav_bar li:nth-child(5) a {
+    background-color: var(--accent_orange);
+}
+
+.nav_bar li:nth-child(1) a::before {
+    content: "✿ ";
+}
+.nav_bar li:nth-child(2) a::before {
+    content: "♡ ";
+}
+.nav_bar li:nth-child(3) a::before {
+    content: "☆ ";
+}
+.nav_bar li:nth-child(4) a::before {
+    content: "✧ ";
+}
+.nav_bar li:nth-child(5) a::before {
+    content: "☀ ";
+}
+.nav_bar li a:hover,
+.nav_bar li a:focus-visible {
+    border-color: var(--accent_text);
+    text-decoration: underline;
+    transform: translateY(-2px);
+}
+
+/* Another huge work session over the weekend, doing more 
+styling and orginzation, 
+Time spent: 4 hours: 14 / 18-25 hours spent  */
+.home_page .nav_bar li a[href="index.html"],
+.book_page .nav_bar li a[href="books.html"],
+.journaling_page .nav_bar li a[href="journaling.html"],
+.inspiration_page .nav_bar li a[href="inspirations.html"],
+.career_page .nav_bar li a[href="career.html"] {
+    border-color: var(--accent_text);
+    text-decoration: underline;
+}
+.entry_header {
+    position: relative;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    background-color: var(--primary_color);
+    color: var(--accent_text);
+    border: 6px solid var(--sticker_border);
+    border-radius: 2.5rem;
+    box-shadow: var(--card_shadow);
+}
+.entry_header p {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}
+.entry_header::after {
+    content: "✿";
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 2rem;
+    line-height: 1;
+    text-align: right;
+}
+.entry_meta {
+    font-size: 0.875rem;
+}
+.entry_content,
+.book_card,
+.inspiration_card,
+.journal_list li,
+.career_journey,
+.design_aspirations,
+.design_journey {
+    min-width: 0;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--card_color);
+    color: var(--text_color);
+    border: 4px solid var(--secondary_color);
+    border-radius: 2rem;
+    box-shadow: var(--card_shadow);
+}
+.entry_content {
+    padding: 1.5rem;
+    margin: 1.5rem 0 2rem;
+    border-color: var(--accent_pink);
+}
+.entry_content p:last-child,
+.book_card p:last-child,
+.inspiration_card p:last-child,
+.journal_list li p:last-child{
+    margin-bottom: 0;
+}
+/**/
+
+.home_page .entry_content::before {
+    content: "SI 539: My Digital Scrapbook";
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    margin-bottom: 1rem;
+    background-color: var(--accent_pink);
+    color: var(--accent_text);
+    border-radius: 2rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+
+.garden_entry section h2 {
+    padding: 0.75rem 1.25rem;
+    background-color: var(--accent_pink);
+    color: var(--accent_text);
+    border: 4px solid var(--sticker_border);
+    border-radius: 2rem;
+    box-shadow: var(--card_shadow);
+}
+
+.garden_entry section h2::after {
+    content: " ☆";
+}
+
+.home_page .entry_header,
+.garden_entry .currently_reading h2 {
+    background-color: var(--primary_color);
+}
+.book_page .entry_header,
+.garden_entry .previous_reads h2,
+.career_page .design_journey h2 {
+    background-color: var(--secondary_color);
+}
+
+.journaling_page .entry_header,
+.journaling_page,
+.garden_entry .current_journals h2,
+.career_page .design_aspirations h2 {
+    background-color: var(--accent_pink);
+}
+
+.inspiration_page .entry_header,
+.garden_entry .inspiration_collection h2,
+.career_page .career_journey h2 {
+    background-color: var(--accent_yellow);
+}
+
+.career_page .entry_header,
+.garden_entry .future_journals h2 {
+    background-color: var(--accent_orange);
+}
+
+/*Going back to styling misc aspects of project: 
+
+*/
+.book_card h3,
+.inspiration_card h3,
+.journal_list h3 {
+    margin-bottom: 1rem;
+}
+
+.book_card img,
+.journal_list img,
+.inspiration_card img {
+    width: 100%;
+    max-width: 11rem;
+    height: auto;
+    margin: 1rem auto;
+    border: 5px solid var(--sticker_border);
+    border-radius: 0.75rem;
+    box-shadow: var(--card_shadow);
+}
+
+.journal_list img,
+.inspiration_card img {
+    max-width: 13rem;
+}
+
+.journal_list img {
+    padding: 0.5rem;
+    background-color: var(--background_color);
+}
+
+
+.previous_reads,
+.journal_list,
+.inspiration_collection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.previous_reads h2,
+.inspiration_collection h2 {
+    grid-column: 1 / -1;
+}
+
+.previous_reads .book_card,
+.previous_reads,
+.journal_list li,
+.inspiration_card {
+    margin-bottom: 0;
+}
+
+
+.currently_reading .book_card {
+    border-color: var(--primary_color);
+}
+
+.currently_reading .book_card h3 {
+    font-size: 1.5rem;
+}
+
+.book_author {
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.book_rating {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    background-color: var(--accent_yellow);
+    color: var(--accent_text);
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.book_rating::before {
+    content: "☆";
+}
+
+.previous_reads article:nth-of-type(1) {
+    border-color: var(--accent_pink);
+}
+.previous_reads article:nth-of-type(2) {
+    border-color: var(--accent_orange);
+}
+.previous_reads article:nth-of-type(3) {
+    border-color: var(--secondary_color);
+}
+
+.book_card label {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+/* Styling my progress bar. One of the 
+harder aspects of my project, given it was something new to me
+ref: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::-webkit-progress-bar
+TIME taken: 1 hour 
+Time now: like 19/25 at this point  */
+progress {
+    width: 100%;
+    height: 1.25rem;
+    margin: 0.5rem 0 1.5rem;
+    accent-color: var(--primary_color);
+    background-color: var(--card_color);
+    border: 2px solid var(--border_color);
+    border-radius: 2rem;
+    overflow: hidden;
+}
+progress::-webkit-progress-bar {
+    background-color: var(--card_color);
+}
+progress::-webkit-progress-value {
+    background-color: var(--primary_color);
+    border-right: 2px solid var(--border_color);
+    border-radius: 2rem;
+}
+progress::-moz-progress-bar {
+    background-color: var(--primary_color);
+    border-right: 2px solid var(--border_color);
+    border-radius: 2rem;
+}
+
+/* Basic journal styling, */
+.journal_list {
+    list-style: none;
+    padding: 0;
+}
+
+.current_journals li{
+    border-color: var(--accent_pink);
+}
+
+.current_journals li:nth-child(2){
+    border-color: var(--secondary_color);
+}
+
+.future_journals li:nth-child(1) {
+    border-color: var(--accent_orange);
+}
+
+.future_journals li:nth-child(2){
+    border-color: var(--primary_color);
+}
+
+.future_journals li:nth-child(3) {
+    border-color: var(--accent_pink);
+}
+
+.journal_list h3,
+.inspiration_card h3 {
+    padding: 0.5rem 0.75rem;
+    background-color: var(--accent_yellow);
+    color: var(--accent_text);
+    border-radius: 1rem;
+}
+
+.journal_list h3 {
+    display: inline-block;
+}
+
+
+.inspiration_card h3 {
+    background-color: var(--secondary_color);
+}
+
+.inspiration_card:nth-of-type(2) {
+    border-color: var(--primary_color);
+}
+
+.inspiration_card:nth-of-type(2) h3 {
+    background-color: var(--primary_color);
+}
+
+.inspiration_card:nth-of-type(3) {
+    border-color: var(--accent_pink);
+}
+
+.inspiration_card:nth-of-type(3) h3 {
+    background-color: var(--accent_pink);
+}
+
+
+.career_journey,
+.design_aspirations,
+.design_journey {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.career_journey {
+    border-color: var(--accent_orange);
+}
+
+.design_aspirations {
+    border-color: var(--accent_pink);
+}
+
+/* footer code; time tracker: about 20 minutes,
+ looking at around 18.7 hours at this point*/
+.footer_page,
+.entry-footer {
+    margin-top: 3rem;
+    padding: 1.25rem;
+    background-color: var(--card_color);
+    border: 2px dashed var(--border_color);
+    border-radius: 1.5rem;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.footer_page p,
+.entry-footer p {
+    margin-bottom: 0;
+}
+
+.footer_page::after,
+.entry-footer::after {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+    letter-spacing: 0.25rem;
+}
+
+/* Thinking of adding a customer cursor, cutting it close for time here, im now 
+at 23 hours... might leave this comment here and come back later in the afternoon if 
+I can add a custom cursor in about an hour, also maybe more sticker-like elements
+to really give that retro vibe 
+*/
+
+/* media queries and all that good stuff: time tracker: abt 60 mins? 19
+ */
+@media screen and (min-width: 768px) {
+
+    .garden_layout {
+        grid-template-columns: 14rem minmax(0, 1fr);
+        align-items: start;
+    }
+    .nav_bar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        border-bottom: none;
+        border-right: 5px solid var(--sticker_border);
+    }
+
+    .nav_bar ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nav_bar li:last-child {
+        grid-column: auto;
+    }
+
+    main {
+        min-height: 100vh;
+        padding: 2rem;
+    }
+
+    h1 {
+        font-size: 2.25rem;
+    }
+
+    .entry_header,
+    .entry_content{
+        padding: 2rem;
+    }
+
+    .entry_header {
+        border-radius: 3rem;
+    }
+
+    .previous_reads,
+    .journal_list,
+    .inspiration_collection {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .previous_reads article:last-child,
+    .future_journals li:last-child,
+    .inspiration_card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .garden_layout {
+        grid-template-columns: 17rem minmax(0, 1fr);
+    }
+    .nav_bar {
+        padding: 1.5rem;
+    }
+    main {
+        padding: 3rem;
+    }
+    h1 {
+        font-size: 2.5rem;
+    }
+    .entry_header {
+        padding: 2.5rem;
+    }
+    .book_card,
+    .inspiration_card,
+    .journal_list li{
+        padding: 1.5rem;
+    }
+    .currently_reading .book_card {
+        display: flow-root;
+        padding: 2rem;
+    }
+
+    .currently_reading .book_card img{
+        float: left;
+        width: 30%;
+        max-width: 11rem;
+        margin: 0.5rem 1.5rem 1rem 0;
+    }
+
+    .career_journey,
+    .design_aspirations,
+    .design_journey {
+        padding: 2rem;
+    }
+}
+@media screen and (min-width: 1440px) {
+    .garden_layout {
+        grid-template-columns: 18rem minmax(0, 1fr);
+    }
+    .previous_reads,
+    .inspiration_collection {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .previous_reads article:last-child,
+    .inspiration_card:last-child {
+        grid-column: auto;
+    }
 }

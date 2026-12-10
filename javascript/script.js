@@ -1,0 +1,8 @@
+const themeButton = document.querySelector("#theme_toggle");
+/*
+    Pseudo code: essentially if they press the moon, it should go to dark mode, 
+    if they press the sun, it should go to light mode
+    Light to dark mode is a pretty simple implementation, so this only took me about 
+    30 minutes to do
+    Time now: .5 hours + html hours  = 2.5 hours
+*/

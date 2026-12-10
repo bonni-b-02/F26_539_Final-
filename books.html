@@ -3,11 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel = "stylesheet" href = "style.css"> 
-    <script src="script.js"></script>
+    <title>Books | Bonnie's Digital Garden</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="script.js" defer></script>
 </head>
-<body>
-    
+
+<body class="book_page">
+
+    <a class="skip_main" href="#main">Skip to main</a>
+
+    <div class="garden_layout">
+
+        <aside class="nav_bar">
+           <h1><a href="index.html" class = "bonnie_stuff">
+                Bonnie 
+                <img src = "images/persona_stuff-539.png"
+                 alt = "an image of a tamagotchi character with glasses">
+            </a>
+         </h1>
+
+            <label for="garden_search">Search</label>
+            <input type="search" id="garden_search" placeholder="">
+
+            <button id="theme_toggle" type="button">
+                       ☾
+            </button>
+
+            <nav>
+                <details open>
+                   <summary class ="explorer_trinket">
+                         Explorer 
+                         <img src = "images/angel_headerimg.png"
+                        alt = "an image of a tamagotchi themed angel">
+                    </summary>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="journaling.html">Journaling</a></li>
+                        <li><a href="inspirations.html">inspirations</a></li>
+                        <li><a href="career.html">career journey</a></li>
+                    </ul>
+
+                </details>
+            </nav>
+        </aside>
+
+        <main id="main">
+            <article class="garden_entry">
+
+                <header class="entry_header">
+                    <h2>Books</h2>
+                    <p>Dec 10, 2026. 5 min. read</p>
+                </header>
+
+                <section class="entry_content">
+
+                    <p>
+                        I like to read books about life, books that
+                        make me really sit down and think about the
+                        words I just read on my screen or in a
+                        physical book.
+                        I used to read a lot in my high school years
+                        but eventually fell out of the habit. I'm just recently
+                        picking it back up however. 
+                        Nonfiction in particular is my favorite genre,
+                        and frankly the only genre that I ever really read. 
+                        Here's a brief look into what I'm reading now-a-days.
+                    </p>
+
+                </section>
+
+                <section class="currently_reading">
+
+                    <h2>What I’m reading right now</h2>
+
+                    <article class="book_card">
+
+                        <h3>Martyr!</h3>
+
+                        <img src="images/martyr!.jpg"
+                             alt="Book cover of Martyr! by Kaveh Akbar">
+
+                        <p class="book_author">Kaveh Akbar</p>
+
+                        <p class="book_rating">
+                            Predicted rating: 5/5
+                        </p>
+
+                        <label for="martyr_progress">
+                            Reading progress: 25%
+                        </label>
+
+                        <progress id="martyr_progress" value="25" max="100">
+                            25%
+                        </progress>
+
+                        <p>
+                            I’m about 25% through the book at the time
+                            this project is being coded, but I think
+                            this is going to be a 5/5 read for me.
+                        </p>
+
+                        <p>
+                            I like the book's prose, and it's also been
+                            a thought-provoking book to read. As someone
+                            going through newly found grief myself,
+                            I’ve found myself being able to relate to
+                            the thought process behind the main
+                            character quite a bit.
+                            It’s a great book, one that I would recommend
+                            to anyone, even at the stage of reading
+                            I am currently in.
+                        </p>
+
+                    </article>
+
+                </section>
+
+                <section class="previous_reads">
+
+                    <h2>My previous reads</h2>
+
+                    <article class="book_card">
+
+                        <h3>If Beale Street Could Talk</h3>
+
+                        <p class="book_author">James Baldwin</p>
+
+                        <img src="images/if_beale.jpg"
+                             alt="Book cover of If Beale Street Could Talk by James Baldwin">
+
+                        <p class="book_rating">Rating: 4/5</p>
+
+                        <p>
+                            It was good. I thought the storytelling was really 
+                            beautiful, and I loved reading the relationship between
+                            the two main characters from start to finish. James 
+                            Baldwin is someone I would argue is one of the greatest
+                            writers of our time, and I think everyone should read 
+                            a book of his and view life through his lense of words.
+                        </p>
+
+                    </article>
+
+                    <article class="book_card">
+
+                        <h3>Butter</h3>
+
+                        <img src="images/butter.jpg"
+                             alt="Book cover of Butter by Asako Yuzuki">
+
+                        <p class="book_author">Asako Yuzuki</p>
+
+                        <p class="book_rating">Rating: 3/5</p>
+
+                        <p>
+                            It was good, more so okay. I liked the plot,
+                            and I feel as though it made a good connection
+                            between misogyny and how it is projected
+                            onto women in all forms.
+                        </p>
+
+                        <p>
+                            I thought the showcase of thinly veiled
+                            misogyny from the men we deem closest to us
+                            in our lives was written well, and I could
+                            feel for each of the women in the book the
+                            further I got in.
+                        </p>
+
+                        <p>
+                            However, I ended up giving it a 3/5 due to
+                            the fact that I found that the book really,
+                            and I mean really, dragged on.
+                        </p>
+
+                        <p>
+                            There were many points of the book where
+                            I found the reading to be mundane and
+                            needlessly wordy. I ultimately would have
+                            found myself enjoying the book much more
+                            had it not been unnecessarily dragged on.
+                        </p>
+
+                    </article>
+
+                    <article class="book_card">
+
+                        <h3>Confessions of a Mask</h3>
+
+                        <img src="images/kamen_no_kokuhaku.jpeg"
+                             alt="Book cover of Confessions of a Mask by Yukio Mishima">
+
+                        <p class="book_author">Yukio Mishima</p>
+
+                        <p class="book_rating">Rating: 4/5</p>
+
+                        <p>
+                            This was a good book. I'm thinking about 
+                            reading it again, just to freshen up on my 
+                            overall opinions of the book to properly give it a review.
+                            I started reading this book after it was reccomended to me 
+                            by a friend, and I really felt as though I was reading 
+                            write into the authors heart reading this book. I found the 
+                            book to be grim at times, but overal really enjoyed the 
+                            experinece of this book and reading the experiences of the 
+                            main character.
+                        </p>
+
+                    </article>
+
+                </section>
+
+            </article>
+        </main>
+
+    </div>
+
 </body>
 </html>
