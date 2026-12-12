@@ -1,22 +1,6 @@
-/*comment now that I'm basically done:
-There should be around 10 to 17 comments over the javascript and 
-css file, that's me mentally writing out what I do after each coding sprint
-to be able to keep track of the time spent on everything I did  (sometimes I did my logs,
-sometimes I didn't, so some hours may not seem as though they add up)
-TIME SPENT:
-HTML: 2 hours
-Javascript: _ hours
-CSS: ~20 hours
-Total  2x.5 hours (right on the cusp!)*/
 
 @import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap');
-/* HTML Setup: 2 hours
-setting up my root aspects, as well as dark mode colors
-ill be using a lot through my code
-Time tracker: only about 10 minutes to write, but adds to 30 when I t
-think about the rationale behind my font and spacing decision process. 
-hours: 0.5 on the css, =+ 2 for html, 
-2.5 out of the 18 minimum */
+
 :root {
     --primary_color: #BFDF3F;
     --secondary_color: #79C6DF;
@@ -61,10 +45,6 @@ hours: 0.5 on the css, =+ 2 for html,
     color-scheme: dark;
 }
 
-/* Basic typography, spacing, and all that 
-nice stuff to kick start my project
-Time Log: 35 minutes, 3 hours of out 18 min and 25 max
-*/
 
 body {
     margin: 0;
@@ -73,6 +53,13 @@ body {
     font-family: var(--font);
     font-size: var(--default_sizing);
     line-height: 1.7;
+    background-image: radial-gradient(
+    var(--paper_line) 3px,
+    transparent 3px
+    );
+    background-size: 1.5rem 1.5rem;
+
+    
 }
 
 h1, h2, h3 {
@@ -131,16 +118,11 @@ button, summary {
 }
 
 
-/*Coding for Accessibility, mainly
-putting my focus on hiding skip to main
-and its focus contents, I've done this a decent
-amount of times, so it didn't take very long
-Time Log: 20 minutes , 3.25 / 18-25 time requirement
-*/
+
 .skip_main {
     position: absolute;
     top: -100px;
-    left: 1rem;
+    left: 1rem; 
 }
 .skip_main:focus {
     top: 1rem;
@@ -160,14 +142,7 @@ summary:focus-visible {
     outline-offset: 3px;
 }
 
-/*Getting into the aesthetics, this took a decent amount of time. 
-Polka dots was something pretty important to me to be able to implement,
-and I've never done it before, so it did take a decent amount of time and
-internet searching. as well as elements that are always fun, like grid display. 
-I learned something new this session though, which was fun, I didn't know about the 
-"content" css element until doing some searching on the internet, I'll def be using 
-this more often!
-Time log: 2.4 hours, 6 / 18-25 */
+
 
 .bonnie_stuff, .explorer_trinket {
   display: inline-flex;
@@ -180,21 +155,14 @@ Time log: 2.4 hours, 6 / 18-25 */
   height: 50px;
 }
 
+.dark_mode .bonnie_stuff{
+    color: var(--text_color)
+}
+
 .garden_layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     min-height: 100vh;
-}
-
-main {
-    min-width: 0;
-    padding: 1.5rem;
-    background-color: var(--background_color);
-    background-image: radial-gradient(
-        var(--paper_line) 3px,
-        transparent 3px
-    );
-    background-size: 1.5rem 1.5rem;
 }
 
 .garden_entry
@@ -253,10 +221,7 @@ main {
     font-weight: bold;
 }
 
-/* More aesethics as things are starting to look and come together 
-, doing the css work mainly for my dark mode and light mode button here,
-also did the nitty gritty of my nav bar stuff in this work session as well
-4 hours: 10 hours / 18 -25 */
+
 
 #garden_search {
     width: 100%;
@@ -384,9 +349,8 @@ also did the nitty gritty of my nav bar stuff in this work session as well
     transform: translateY(-2px);
 }
 
-/* Another huge work session over the weekend, doing more 
-styling and orginzation, 
-Time spent: 4 hours: 14 / 18-25 hours spent  */
+
+
 .home_page .nav_bar li a[href="index.html"],
 .book_page .nav_bar li a[href="books.html"],
 .journaling_page .nav_bar li a[href="journaling.html"],
@@ -451,7 +415,7 @@ Time spent: 4 hours: 14 / 18-25 hours spent  */
 .journal_list li p:last-child{
     margin-bottom: 0;
 }
-/**/
+
 
 .home_page .entry_content::before {
     content: "SI 539: My Digital Scrapbook";
@@ -475,9 +439,7 @@ Time spent: 4 hours: 14 / 18-25 hours spent  */
     box-shadow: var(--card_shadow);
 }
 
-.garden_entry section h2::after {
 
-}
 
 .home_page .entry_header,
 .garden_entry .currently_reading h2 {
@@ -507,9 +469,6 @@ Time spent: 4 hours: 14 / 18-25 hours spent  */
     background-color: var(--accent_orange);
 }
 
-/*Going back to styling misc aspects of project: 
-
-*/
 .book_card h3,
 .inspiration_card h3,
 .journal_list h3 {
@@ -603,11 +562,6 @@ Time spent: 4 hours: 14 / 18-25 hours spent  */
     font-size: 0.875rem;
     font-weight: bold;
 }
-/* Styling my progress bar. One of the 
-harder aspects of my project, given it was something new to me
-ref: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::-webkit-progress-bar
-TIME taken: 1 hour 
-Time now: like 19/25 at this point  */
 progress {
     width: 100%;
     height: 1.25rem;
@@ -632,7 +586,6 @@ progress::-moz-progress-bar {
     border-radius: 2rem;
 }
 
-/* Basic journal styling, */
 .journal_list {
     list-style: none;
     padding: 0;
@@ -707,8 +660,6 @@ progress::-moz-progress-bar {
     border-color: var(--accent_pink);
 }
 
-/* footer code; time tracker: about 20 minutes,
- looking at around 18.7 hours at this point*/
 .footer_page,
 .entry-footer {
     margin-top: 3rem;
@@ -733,14 +684,7 @@ progress::-moz-progress-bar {
     letter-spacing: 0.25rem;
 }
 
-/* Thinking of adding a customer cursor, cutting it close for time here, im now 
-at 23 hours... might leave this comment here and come back later in the afternoon if 
-I can add a custom cursor in about an hour, also maybe more sticker-like elements
-to really give that retro vibe 
-*/
 
-/* media queries and all that good stuff: time tracker: abt 60 mins? 19
- */
 @media screen and (min-width: 768px) {
 
     .garden_layout {
@@ -765,8 +709,9 @@ to really give that retro vibe
     }
 
     main {
-        min-height: 100vh;
+        min-width: 0;
         padding: 2rem;
+        background-color: transparent;
     }
 
     h1 {
